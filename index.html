@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Student Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>StudentHub</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="students">
+                <i class="fa-solid fa-users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="addStudent">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Add Student</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="departments">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+        </nav>
+
+        <p class="menu-heading">PREFERENCES</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="#" class="nav-link" data-page="profile">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#" class="nav-link" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Need Help?</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="globalSearch" placeholder="Search students...">
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <h4>Administrator</h4>
+                        <p>Admin</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active-page" id="dashboard">
+
+            <div class="page-title">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your student overview.</p>
+                </div>
+                <span class="date-label" id="currentDate"></span>
+            </div>
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome to StudentHub! 👋</h2>
+                    <p>Manage your students and academic activities easily.</p>
+                    <button class="banner-btn" data-go="students">
+                        Explore Students <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <i class="fa-solid fa-graduation-cap banner-icon"></i>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card purple">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <span>Registered students</span>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <p>Active Students</p>
+                    <h2 id="activeStudents">0</h2>
+                    <span>Currently active</span>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </div>
+                    <p>Inactive Students</p>
+                    <h2 id="inactiveStudents">0</h2>
+                    <span>Currently inactive</span>
+                </div>
+
+                <div class="stat-card pink">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <p>Departments</p>
+                    <h2 id="totalDepartments">0</h2>
+                    <span>Available departments</span>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Department Overview</h2>
+                            <p>Students by department</p>
+                        </div>
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+
+                    <div id="departmentChart" class="chart-container"></div>
+                </div>
+
+
+                <div class="content-card quick-card">
+                    <h2>Quick Actions</h2>
+                    <p>Manage your records quickly.</p>
+
+                    <button class="quick-action" data-go="addStudent">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Add New Student
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button class="quick-action" data-go="students">
+                        <i class="fa-solid fa-users"></i>
+                        View All Students
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button class="quick-action" data-go="departments">
+                        <i class="fa-solid fa-building"></i>
+                        View Departments
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT STUDENTS -->
+            <div class="content-card recent-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Recent Students</h2>
+                        <p>Recently added student records</p>
+                    </div>
+
+                    <button class="view-all-btn" data-go="students">
+                        View All
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentStudents"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STUDENTS PAGE -->
+        <section class="page" id="students">
+
+            <div class="page-title">
+                <div>
+                    <h1>Students</h1>
+                    <p>Manage all student information.</p>
+                </div>
+
+                <button class="primary-btn" data-go="addStudent">
+                    <i class="fa-solid fa-plus"></i> Add Student
+                </button>
+            </div>
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <h2>Student Records</h2>
+                    <input type="text" id="studentSearch" class="table-search"
+                           placeholder="Search students...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No students found.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ADD STUDENT PAGE -->
+        <section class="page" id="addStudent">
+
+            <div class="page-title">
+                <div>
+                    <h1 id="formTitle">Add Student</h1>
+                    <p>Add or update student details.</p>
+                </div>
+            </div>
+
+            <div class="content-card form-card">
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="editId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Roll Number *</label>
+                            <input type="text" id="rollNo" placeholder="Enter roll number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" id="studentName" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="email" placeholder="Enter email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Department *</label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="CSE">Computer Science</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="ECE">Electronics</option>
+                                <option value="EEE">Electrical</option>
+                                <option value="MECH">Mechanical</option>
+                                <option value="CIVIL">Civil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Year *</label>
+                            <select id="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                                <option value="5th Year">5th Year</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Status *</label>
+                            <select id="status" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="primary-btn">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Student
+                        </button>
+
+                        <button type="button" class="cancel-btn" id="cancelBtn">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DEPARTMENTS PAGE -->
+        <section class="page" id="departments">
+
+            <div class="page-title">
+                <div>
+                    <h1>Departments</h1>
+                    <p>Explore available academic departments.</p>
+                </div>
+            </div>
+
+            <div class="department-grid" id="departmentCards"></div>
+
+        </section>
+
+
+
+        <!-- PROFILE PAGE -->
+        <section class="page" id="profile">
+
+            <div class="page-title">
+                <div>
+                    <h1>My Profile</h1>
+                    <p>Administrator account information.</p>
+                </div>
+            </div>
+
+            <div class="content-card profile-card">
+
+                <div class="profile-avatar">A</div>
+
+                <h2>Administrator</h2>
+                <p class="profile-role">System Administrator</p>
+
+                <div class="profile-details">
+
+                    <div>
+                        <label>Full Name</label>
+                        <p>Administrator</p>
+                    </div>
+
+                    <div>
+                        <label>Email Address</label>
+                        <p>admin@studenthub.com</p>
+                    </div>
+
+                    <div>
+                        <label>Role</label>
+                        <p>Admin</p>
+                    </div>
+
+                    <div>
+                        <label>Account Status</label>
+                        <p class="profile-active">Active</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+
+            <div class="page-title">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Customize your StudentHub experience.</p>
+                </div>
+            </div>
+
+            <div class="content-card settings-card">
+
+                <h2>
+                    <i class="fa-solid fa-user-gear"></i>
+                    General Settings
+                </h2>
+
+                <div class="setting-item">
+                    <div>
+                        <h3>Dark Mode</h3>
+                        <p>Enable dark appearance.</p>
+                    </div>
+                    <input type="checkbox" id="darkMode">
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p>Receive dashboard notifications.</p>
+                    </div>
+                    <input type="checkbox" id="notifications" checked>
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <h3>Auto Save</h3>
+                        <p>Automatically save student records.</p>
+                    </div>
+                    <input type="checkbox" id="autoSave" checked>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 StudentHub. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
